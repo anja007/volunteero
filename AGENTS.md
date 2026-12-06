@@ -99,6 +99,13 @@ docs/               projektna dokumentacija
 
 `.mcp.json` definira strežnik **mongodb** (`mongodb-mcp-server`, samo branje). Uporabi ga za pregled zbirk in dokumentov v lokalni bazi (npr. pred spremembo modela ali pri iskanju napake). Povezava: okoljska spremenljivka `MDB_MCP_CONNECTION_STRING`, privzeto lokalna baza. Gesel ne zapisuj v datoteke.
 
+**Opomba – Atlas namesto lokalnega Dockerja:**
+- Če `docker ps` pri kontejnerju ne pokaže `0.0.0.0:27017->27017`, lokalna baza ni dosegljiva.
+- V tem primeru pred zagonom `claude` v terminalu nastavi `MDB_MCP_CONNECTION_STRING` na Atlas.
+- Za prvi zagon (`npx` prenese strežnik) nastavi še `MCP_TIMEOUT=120000`.
+- Enako za backend: `MONGODB_URI` nastavi na Atlas v terminalu pred `npm run dev`.
+- Povezovalnega niza ne zapisuj v nobeno datoteko.
+
 ## Skills (`.claude/skills/`)
 
 - `nova-api-koncna-tocka` – dodajanje končne točke REST API.
