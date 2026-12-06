@@ -13,3 +13,5 @@ yarn-error.log*
 Thumbs.db
 .vscode/
 .idea/
+# Claude Code – osebne nastavitve
+.claude/settings.local.json

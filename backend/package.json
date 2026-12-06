@@ -9,7 +9,8 @@
     "skrbnik": "node scripts/ustvariSkrbnika.js",
     "lint": "eslint .",
     "test": "node --test \"test/**/*.test.js\"",
-    "test:coverage": "node -e \"require('fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"test/**/*.test.js\""
+    "test:coverage": "node -e \"require('fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"test/**/*.test.js\"",
+    "demo": "node scripts/demoPodatki.js"
   },
   "keywords": [],
   "author": "Kristina Andjelkovic",
