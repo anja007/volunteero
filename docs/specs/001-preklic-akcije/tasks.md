@@ -75,7 +75,7 @@ Naloge odkljukaj sproti. Ob koncu vsake faze morata biti lint in testi v spremen
 ## Faza 5 – Dokumentacija in preverjanje
 
 - [x] **5.1** V `README.md` dodaj vrstico `PATCH | /api/akcije/:id/preklici | organizator` v tabelo »Glavne končne točke API-ja«.
-- [ ] **5.2** Ročno preverjanje po načrtu (poglavje 7):
+- [x] **5.2** Ročno preverjanje po načrtu (poglavje 7):
   - preklic akcije s prijavami v različnih statusih,
   - preklic potrditvenega okna ne spremeni ničesar,
   - akcija izgine z javnega seznama,
