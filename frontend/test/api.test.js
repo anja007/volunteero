@@ -1,6 +1,6 @@
 import { describe, it, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { STATUSI, klic, oblikujUro } from '../src/api.js';
+import { STATUSI, klic, oblikujUro, lahkoPreklicem } from '../src/api.js';
 
 const shramba = new Map();
 globalThis.localStorage = { getItem: (k) => shramba.get(k) ?? null };
@@ -40,6 +40,24 @@ describe('api.js', () => {
   it('vsi statusi imajo oznako', () => {
     for (const s of ['ODDANA', 'POTRJENA', 'KONFLIKT', 'CAKALNA_VRSTA', 'ZAVRNJENA', 'PREKLICANA', 'UDELEZEN']) {
       assert.ok(STATUSI[s]);
+    }
+  });
+});
+
+describe('lahkoPreklicem (US-14)', () => {
+  const zdaj = new Date('2030-05-10T12:00:00');
+
+  it('prihodnjo objavljeno akcijo je mogoče preklicati', () => {
+    assert.equal(lahkoPreklicem({ status: 'OBJAVLJENA', zacetek: '2030-05-10T14:00:00' }, zdaj), true);
+  });
+
+  it('akcije, ki se je že začela, ni mogoče preklicati', () => {
+    assert.equal(lahkoPreklicem({ status: 'OBJAVLJENA', zacetek: '2030-05-10T09:00:00' }, zdaj), false);
+  });
+
+  it('preklicane in zaključene akcije ni mogoče preklicati', () => {
+    for (const status of ['PREKLICANA', 'ZAKLJUCENA']) {
+      assert.equal(lahkoPreklicem({ status, zacetek: '2030-05-10T14:00:00' }, zdaj), false);
     }
   });
 });

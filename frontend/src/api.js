@@ -38,3 +38,8 @@ export function oblikujDatum(datum) {
 export function oblikujUro(datum) {
   return new Date(datum).toLocaleTimeString('sl-SI', { hour: '2-digit', minute: '2-digit' });
 }
+
+// US-14: organizator lahko prekliče samo objavljeno akcijo, ki se še ni začela
+export function lahkoPreklicem(akcija, zdaj = new Date()) {
+  return akcija.status === 'OBJAVLJENA' && new Date(akcija.zacetek) > zdaj;
+}

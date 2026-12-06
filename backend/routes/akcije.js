@@ -1,9 +1,12 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const Akcija = require('../models/Akcija');
 const Uporabnik = require('../models/Uporabnik');
 const Organizacija = require('../models/Organizacija');
 const Prijava = require('../models/Prijava');
 const { preveriZeton, zahtevajVlogo } = require('../middleware/avtentikacija');
+const { jeOrganizatorAkcije } = require('../utils/lastnistvo');
+const { preveriPreklic, prekliciAkcijo } = require('../services/preklicAkcije');
 
 const router = express.Router();
 
@@ -106,6 +109,26 @@ router.post('/:id/prijave', preveriZeton, zahtevajVlogo('STUDENT'), async (req, 
 
   const prijava = await Prijava.create({ studentId: student._id, akcijaId: akcija._id });
   res.status(201).json(prijava);
+});
+
+// US-14: preklic akcije
+router.patch('/:id/preklici', preveriZeton, zahtevajVlogo('ORGANIZATOR'), async (req, res) => {
+  const akcija = mongoose.isValidObjectId(req.params.id) ? await Akcija.findById(req.params.id) : null;
+  // tuja akcija vrne 404 kot neobstoječa
+  if (!akcija || !(await jeOrganizatorAkcije(req.uporabnik.id, akcija))) {
+    return res.status(404).json({ napaka: 'Akcija ne obstaja' });
+  }
+
+  const zavrnitev = preveriPreklic(akcija);
+  if (zavrnitev) {
+    return res.status(zavrnitev.koda).json({ napaka: zavrnitev.napaka });
+  }
+
+  const rezultat = await prekliciAkcijo(akcija._id);
+  if (!rezultat) {
+    return res.status(409).json({ napaka: 'Akcije ni več mogoče preklicati' });
+  }
+  res.json(rezultat.akcija);
 });
 
 module.exports = router;
