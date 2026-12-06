@@ -146,3 +146,20 @@ Cevovod `.github/workflows/ci-cd.yml` (GitHub Actions) se zažene ob vsakem pull
 - Baza: MongoDB Atlas
 
 Pravilo za zaščito veje `main` zahteva uspešne preverbe `lint`, `build` in `test`, zato pull requesta s padajočim cevovodom ni mogoče združiti.
+## Agentno programiranje
+
+Projekt je pripravljen za delo s kodirnim agentom **Claude Code**.
+
+**Zagon:** v korenu repozitorija zaženite `claude`. Agent samodejno prebere `CLAUDE.md` (ta uvozi `AGENTS.md`), nastavitve iz `.claude/settings.json` in ob prvem zagonu ponudi odobritev MCP strežnika iz `.mcp.json`. Za MCP mora teči lokalna baza (npr. `docker start volunteero-mongo`).
+
+| Datoteka | Vsebina |
+|---|---|
+| `AGENTS.md` | ukazi (namestitev, zagon, lint, testi), struktura, kje je dokumentacija, konvencije, pravilo »lint in testi pred oddajo«, kaj se ne sme spreminjati, varnostne omejitve |
+| `CLAUDE.md` | samo `@AGENTS.md` (Claude Code) |
+| `.claude/settings.json` | dovoljeni, vprašani in prepovedani ukazi in datoteke (`.env`, ključi, `rm -rf`, `git push --force` …) ter hook |
+| `.claude/hooks/lint-datoteke.mjs` | po vsakem urejanju `.js`/`.jsx` datoteke zažene `eslint --fix` za to datoteko in agentu vrne preostale napake |
+| `.claude/skills/` | `nova-api-koncna-tocka`, `pisanje-testov`, `nova-stran` |
+| `.mcp.json` | MCP strežnik `mongodb` (samo branje) za pregled lokalne baze; povezava iz `MDB_MCP_CONNECTION_STRING` |
+| `docs/specs/NNN-ime/` | specifikacijski tok za nove funkcionalnosti: `spec.md` → `plan.md` → `tasks.md` |
+
+`.mcp.json` uporablja `cmd /c npx` (Windows). Na macOS ali Linuxu zamenjajte `"command": "cmd", "args": ["/c", "npx", …]` z `"command": "npx", "args": [...]`.
