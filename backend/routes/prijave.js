@@ -1,16 +1,11 @@
 const express = require('express');
 const Prijava = require('../models/Prijava');
 const Akcija = require('../models/Akcija');
-const Uporabnik = require('../models/Uporabnik');
 const { preveriZeton, zahtevajVlogo } = require('../middleware/avtentikacija');
 const { napredujCakalnoVrsto } = require('../services/cakalnaVrsta');
+const { jeOrganizatorAkcije } = require('../utils/lastnistvo');
 
 const router = express.Router();
-
-async function jeOrganizatorAkcije(uporabnikId, akcija) {
-  const organizator = await Uporabnik.findById(uporabnikId);
-  return organizator && String(organizator.organizacijaId) === String(akcija.organizacijaId);
-}
 
 async function poisciPrekrivanja(studentId, akcija) {
   const potrjene = await Prijava.find({ studentId, status: 'POTRJENA' }).populate('akcijaId');

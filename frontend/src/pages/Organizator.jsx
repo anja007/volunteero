@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LayoutGrid, Plus, X, Compass, CalendarDays, MapPin, Users, User, Inbox, CircleCheck, Hourglass, Ban, Send } from 'lucide-react';
-import { klic, oblikujDatum, oblikujUro, STATUSI } from '../api';
+import { klic, oblikujDatum, oblikujUro, STATUSI, lahkoPreklicem } from '../api';
 import Naslovnica from '../components/Naslovnica';
 import Statistika from '../components/Statistika';
 import { useObvestilo } from '../components/Obvestilo';
@@ -115,6 +115,20 @@ export default function Organizator() {
     }
   }
 
+  async function prekliciAkcijo(e, akcija) {
+    e.stopPropagation();
+    if (!window.confirm(`Ali res želiš preklicati akcijo »${akcija.naziv}«? Vse aktivne prijave bodo preklicane.`)) {
+      return;
+    }
+    try {
+      await klic(`/akcije/${akcija._id}/preklici`, 'PATCH');
+      prikazi('Akcija preklicana.');
+      naloziAkcije(akcija._id);
+    } catch (err) {
+      prikazi(err.message, true);
+    }
+  }
+
   const spremeni = (polje) => (e) => setNova({ ...nova, [polje]: e.target.value });
   const zStatusi = (statusi) => prijave.filter((p) => statusi.includes(p.status));
   const aktiven = ZAVIHKI.find((z) => z.id === zavihek);
@@ -178,6 +192,7 @@ export default function Organizator() {
                   <th><Users size={14} />Zasedenost</th>
                   <th>Nove prijave</th>
                   <th>Status</th>
+                  <th></th>
                 </tr>
               </thead>
               <tbody>
@@ -194,6 +209,11 @@ export default function Organizator() {
                     </td>
                     <td>{a.novihPrijav > 0 ? <span className="znacka ODDANA">{a.novihPrijav} novih</span> : <span className="podatki">–</span>}</td>
                     <td><span className={'znacka ' + a.status}>{STATUSI[a.status]}</span></td>
+                    <td className="desno">
+                      {lahkoPreklicem(a) && (
+                        <button className="gumb-mali" onClick={(e) => prekliciAkcijo(e, a)}><Ban size={14} />Prekliči akcijo</button>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
