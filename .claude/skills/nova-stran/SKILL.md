@@ -16,11 +16,12 @@ description: Dodajanje nove strani ali dela strani (gumb, tabela, zavihek) v fro
 - Sporočila: `const [toast, prikazi] = useObvestilo();` → `prikazi('Besedilo')`, napaka `prikazi(err.message, true)`; `{toast}` na koncu strani.
 - Ikone iz `lucide-react`.
 
-Uporabljaj samo razrede, ki obstajajo v `src/index.css`. Novega CSS ne dodajaj brez potrebe.
+Uporabljaj samo razrede, ki obstajajo v `src/index.css` – pred uporabo preveri z `grep -n "ime-razreda" src/index.css` (npr. `modal-gumbi` ne obstaja). Novega CSS ne dodajaj brez potrebe.
 
 ## Podatki
 
 - Vsi klici prek `klic(pot, metoda, telo)` iz `src/api.js`; žeton doda sam.
+- Vrednosti iz `<input type="number">` pred klicem API pretvori z `Number()` – input vedno vrne niz (npr. `steviloMest: Number(obrazec.steviloMest)`).
 - Napake ujemi v `try/catch` in jih pokaži z `prikazi(err.message, true)`.
 - Nepovratno dejanje (preklic, brisanje): pred klicem `window.confirm('…')`, po uspehu ponovno naloži podatke.
 
