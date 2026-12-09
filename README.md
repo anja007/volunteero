@@ -107,6 +107,7 @@ Aplikacija je dostopna na `http://localhost:5173`.
 | GET / POST | `/api/akcije/moje`, `/api/akcije` | organizator |
 | POST | `/api/akcije/:id/prijave` | študent |
 | PATCH | `/api/akcije/:id/preklici` | organizator |
+| PATCH | `/api/akcije/:id` | organizator |
 | GET | `/api/prijave/moje` | študent |
 | PATCH | `/api/prijave/:id/resi-konflikt`, `/api/prijave/:id/preklici` | študent |
 | GET | `/api/prijave/akcija/:akcijaId` | organizator |

@@ -21,6 +21,7 @@ Uporabniške zgodbe pokrivajo vse funkcionalnosti iz dokumenta `02-funkcionalnos
 | US-13 | Študent | Preklic prijave | F9 |
 | US-14 | Organizator | Preklic akcije | F10 |
 | US-15 | Študent | Iskanje akcij | F12 |
+| US-16 | Organizator | Urejanje akcije | F3 |
 
 ---
 
@@ -244,3 +245,20 @@ Uporabniške zgodbe pokrivajo vse funkcionalnosti iz dokumenta `02-funkcionalnos
 2. Filter po kraju deluje od 3 znakov naprej in ne loči velikih in malih črk.
 3. Akcije, ki se prekrivajo s potrjenimi akcijami študenta, so označene.
 4. Če ni zadetkov, se prikaže »Ni akcij za izbrane filtre«.
+
+---
+
+## US-16: Urejanje akcije
+
+- **Funkcionalnost:** F3
+- **Vloga:** Organizator
+
+**Kot** organizator **želim** popraviti podatke objavljene akcije, **da** lahko popravim napako v opisu ali prilagodim število mest, ne da bi akcijo preklical in objavil znova.
+
+**Acceptance criteria (pogoji sprejemljivosti):**
+1. Urejanje je mogoče le za objavljeno akcijo svoje organizacije, ki se še ni začela; sicer API vrne 409 »Akcije ni več mogoče urejati«.
+2. Spremeniti je mogoče samo naziv, opis, kraj in število mest; neveljaven ali prazen vnos in druga polja vrnejo 400.
+3. Števila mest ni mogoče zmanjšati pod število zasedenih mest (409).
+4. Ob povečanju števila mest študenti s čakalne vrste po vrstnem redu zasedejo nova mesta (P9, P10).
+5. Tuja ali neobstoječa akcija vrne 404, študent ali skrbnik dobi 403.
+6. Gumb »Uredi« je prikazan samo pri akcijah, ki jih je mogoče urejati; obrazec ima gumb za preklic, ki ne spremeni ničesar.

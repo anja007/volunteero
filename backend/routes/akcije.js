@@ -7,6 +7,13 @@ const Prijava = require('../models/Prijava');
 const { preveriZeton, zahtevajVlogo } = require('../middleware/avtentikacija');
 const { jeOrganizatorAkcije } = require('../utils/lastnistvo');
 const { preveriPreklic, prekliciAkcijo } = require('../services/preklicAkcije');
+const {
+  preveriUrejanje,
+  preveriSpremembe,
+  preveriSteviloMest,
+  urediAkcijo
+} = require('../services/urejanjeAkcije');
+const { napredujCakalnoVrsto } = require('../services/cakalnaVrsta');
 
 const router = express.Router();
 
@@ -129,6 +136,48 @@ router.patch('/:id/preklici', preveriZeton, zahtevajVlogo('ORGANIZATOR'), async 
     return res.status(409).json({ napaka: 'Akcije ni več mogoče preklicati' });
   }
   res.json(rezultat.akcija);
+});
+
+// US-16: urejanje akcije (naziv, opis, lokacija, steviloMest)
+router.patch('/:id', preveriZeton, zahtevajVlogo('ORGANIZATOR'), async (req, res) => {
+  const akcija = mongoose.isValidObjectId(req.params.id) ? await Akcija.findById(req.params.id) : null;
+  // tuja akcija vrne 404 kot neobstoječa
+  if (!akcija || !(await jeOrganizatorAkcije(req.uporabnik.id, akcija))) {
+    return res.status(404).json({ napaka: 'Akcija ne obstaja' });
+  }
+
+  const zavrnitev = preveriUrejanje(akcija);
+  if (zavrnitev) {
+    return res.status(zavrnitev.koda).json({ napaka: zavrnitev.napaka });
+  }
+
+  const { spremembe, koda, napaka } = preveriSpremembe(req.body);
+  if (napaka) {
+    return res.status(koda).json({ napaka });
+  }
+
+  // meja zasedenih mest velja samo ob zmanjšanju
+  if ('steviloMest' in spremembe && spremembe.steviloMest < akcija.steviloMest) {
+    const zasedena = await Prijava.countDocuments({
+      akcijaId: akcija._id,
+      status: { $in: ['POTRJENA', 'KONFLIKT'] }
+    });
+    const premalo = preveriSteviloMest(spremembe.steviloMest, zasedena);
+    if (premalo) {
+      return res.status(premalo.koda).json({ napaka: premalo.napaka });
+    }
+  }
+
+  const posodobljena = await urediAkcijo(akcija._id, spremembe);
+  if (!posodobljena) {
+    return res.status(409).json({ napaka: 'Akcije ni več mogoče urejati' });
+  }
+
+  // nova mesta zasedejo študenti s čakalne vrste (P9, P10); akcija mora biti že shranjena
+  if (posodobljena.steviloMest > akcija.steviloMest) {
+    await napredujCakalnoVrsto(posodobljena._id);
+  }
+  res.json(posodobljena);
 });
 
 module.exports = router;
