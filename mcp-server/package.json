@@ -1,0 +1,19 @@
+{
+  "name": "volunteero-mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MCP strežnik, prek katerega kodirni agent uporablja Volunteero REST API",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.2.0"
+  }
+}

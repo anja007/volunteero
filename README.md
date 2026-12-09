@@ -161,6 +161,7 @@ Projekt je pripravljen za delo s kodirnim agentom **Claude Code**.
 | `.claude/hooks/lint-datoteke.mjs` | po vsakem urejanju `.js`/`.jsx` datoteke zažene `eslint --fix` za to datoteko in agentu vrne preostale napake |
 | `.claude/skills/` | `nova-api-koncna-tocka`, `pisanje-testov`, `nova-stran` |
 | `.mcp.json` | MCP strežnik `mongodb` (samo branje) za pregled lokalne baze; povezava iz `MDB_MCP_CONNECTION_STRING` |
+| `mcp-server/` | lasten MCP strežnik `volunteero`, prek katerega agent uporablja API aplikacije (orodja za akcije, vir s podatkovnim modelom); navodila v [`mcp-server/README.md`](mcp-server/README.md) |
 | `docs/specs/NNN-ime/` | specifikacijski tok za nove funkcionalnosti: `spec.md` → `plan.md` → `tasks.md` |
 
 `.mcp.json` uporablja `cmd /c npx` (Windows). Na macOS ali Linuxu zamenjajte `"command": "cmd", "args": ["/c", "npx", …]` z `"command": "npx", "args": [...]`.
