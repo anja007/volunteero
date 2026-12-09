@@ -95,7 +95,8 @@ docs/               projektna dokumentacija
 
 - **Prepovedano branje:** `.env` datoteke, `*.pem`, `*.key`.
 - **Prepovedani ukazi:** `rm -rf`, `git push --force` / `-f`, `git reset --hard`, `git clean`, `curl`/`wget` na zunanje naslove.
-- **Z vprašanjem:** urejanje `.github/workflows/`, `git push`, `npm install <paket>`.
+- **Z vprašanjem:** urejanje `.github/workflows/`, `git push`, `npm install <paket>`, `git stash`, `git restore`.
+- **Delovno drevo:** ukazov, ki premaknejo delovno drevo (`git stash`, `git checkout <datoteka>`, `git restore`), ne uporabljaj brez potrditve uporabnika. Za primerjavo z `main` uporabi `git diff main`.
 - **Hook:** po vsakem `Edit`/`Write` datoteke `.js`/`.jsx` v `backend/` ali `frontend/` se samodejno zažene `eslint --fix` za to datoteko (`.claude/hooks/lint-datoteke.mjs`); preostale napake agent vidi in jih mora popraviti.
 
 ## MCP

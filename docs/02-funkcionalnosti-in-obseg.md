@@ -45,7 +45,7 @@ MVP vsebuje 7 funkcionalnosti, od tega jih je 5 domenskih (F2, F4, F5, F6, F7).
 | P6 | KO organizator sprejme prijavo, ki se prekriva s potrjeno akcijo, prijava dobi status `KONFLIKT`. |
 | P7 | KO študent razreši konflikt, izbrana prijava postane `POTRJENA`, druga pa `PREKLICANA`. |
 | P8 | KO organizator po koncu akcije označi udeležbo, se študentu prištejejo ure = trajanje akcije. |
-| P9 | KO se na akciji sprosti mesto (študent prekliče potrjeno prijavo ali jo opusti pri razrešitvi konflikta), sistem samodejno sproži napredovanje čakalne vrste. |
+| P9 | KO se na akciji sprosti mesto (študent prekliče potrjeno prijavo ali jo opusti pri razrešitvi konflikta) ali organizator poveča število mest, sistem samodejno sproži napredovanje čakalne vrste. |
 | P10 | PRI napredovanju sistem pregleda prijave s statusom `CAKALNA_VRSTA` po vrstnem redu `nastopVVrsto` in potrdi prvo, ki se ne prekriva s potrjenimi akcijami istega študenta. |
 | P11 | ČE se prijava v vrsti prekriva s potrjeno akcijo študenta, jo sistem preskoči; prijava ostane v vrsti in obdrži svoje mesto. |
 | P12 | KO se akcija začne, vse prijave, ki so še na čakalni vrsti, dobijo status `PREKLICANA`. |

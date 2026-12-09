@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { LayoutGrid, Plus, X, Compass, CalendarDays, MapPin, Users, User, Inbox, CircleCheck, Hourglass, Ban, Send } from 'lucide-react';
-import { klic, oblikujDatum, oblikujUro, STATUSI, lahkoPreklicem } from '../api';
+import { LayoutGrid, Plus, X, Compass, CalendarDays, MapPin, Users, User, Inbox, CircleCheck, Hourglass, Ban, Send, Pencil, Save } from 'lucide-react';
+import { klic, oblikujDatum, oblikujUro, STATUSI, lahkoPreklicem, lahkoUredim, podatkiUrejanja } from '../api';
 import Naslovnica from '../components/Naslovnica';
 import Statistika from '../components/Statistika';
 import { useObvestilo } from '../components/Obvestilo';
@@ -62,6 +62,8 @@ export default function Organizator() {
   const [zavihek, setZavihek] = useState('nove');
   const [nova, setNova] = useState(PRAZNA);
   const [modal, setModal] = useState(false);
+  const [urejana, setUrejana] = useState(null);
+  const [obrazecUrejanja, setObrazecUrejanja] = useState(null);
   const [toast, prikazi] = useObvestilo();
 
   async function izberi(akcija) {
@@ -129,6 +131,39 @@ export default function Organizator() {
     }
   }
 
+  // US-16: urejanje akcije
+  function odpriUrejanje(e, akcija) {
+    e.stopPropagation();
+    setUrejana(akcija);
+    setObrazecUrejanja({
+      naziv: akcija.naziv,
+      opis: akcija.opis,
+      lokacija: akcija.lokacija,
+      steviloMest: akcija.steviloMest
+    });
+  }
+
+  function zapriUrejanje() {
+    setUrejana(null);
+    setObrazecUrejanja(null);
+  }
+
+  async function shraniUrejanje(e) {
+    e.preventDefault();
+    try {
+      // podatkiUrejanja pretvori steviloMest z Number(), sicer backend vrne 400
+      await klic(`/akcije/${urejana._id}`, 'PATCH', podatkiUrejanja(obrazecUrejanja));
+      prikazi('Akcija posodobljena.');
+      const id = urejana._id;
+      zapriUrejanje();
+      naloziAkcije(id);
+    } catch (err) {
+      // obrazec ostane odprt, da lahko uporabnik popravi vnos
+      prikazi(err.message, true);
+    }
+  }
+
+  const spremeniUrejanje = (polje) => (e) => setObrazecUrejanja({ ...obrazecUrejanja, [polje]: e.target.value });
   const spremeni = (polje) => (e) => setNova({ ...nova, [polje]: e.target.value });
   const zStatusi = (statusi) => prijave.filter((p) => statusi.includes(p.status));
   const aktiven = ZAVIHKI.find((z) => z.id === zavihek);
@@ -210,6 +245,9 @@ export default function Organizator() {
                     <td>{a.novihPrijav > 0 ? <span className="znacka ODDANA">{a.novihPrijav} novih</span> : <span className="podatki">–</span>}</td>
                     <td><span className={'znacka ' + a.status}>{STATUSI[a.status]}</span></td>
                     <td className="desno">
+                      {lahkoUredim(a) && (
+                        <button className="gumb-mali" onClick={(e) => odpriUrejanje(e, a)}><Pencil size={14} />Uredi</button>
+                      )}
                       {lahkoPreklicem(a) && (
                         <button className="gumb-mali" onClick={(e) => prekliciAkcijo(e, a)}><Ban size={14} />Prekliči akcijo</button>
                       )}
@@ -258,6 +296,26 @@ export default function Organizator() {
               <label>Konec<input type="datetime-local" min={nova.zacetek || zdajLokalno()} value={nova.konec} onChange={spremeni('konec')} required /></label>
             </div>
             <button className="gumb"><Plus size={16} />Objavi akcijo</button>
+          </form>
+        </div>
+      )}
+      {urejana && obrazecUrejanja && (
+        <div className="modal-ozadje" onClick={zapriUrejanje}>
+          <form className="kartica modal" onClick={(e) => e.stopPropagation()} onSubmit={shraniUrejanje}>
+            <div className="modal-glava">
+              <h2>Uredi akcijo</h2>
+              <button type="button" className="povezava" onClick={zapriUrejanje}><X size={18} /></button>
+            </div>
+            <label>Naziv<input value={obrazecUrejanja.naziv} onChange={spremeniUrejanje('naziv')} minLength={3} maxLength={120} required /></label>
+            <label>Opis<textarea rows={3} value={obrazecUrejanja.opis} onChange={spremeniUrejanje('opis')} maxLength={2000} required /></label>
+            <div className="mreza-polj">
+              <label>Kraj<input value={obrazecUrejanja.lokacija} onChange={spremeniUrejanje('lokacija')} minLength={3} maxLength={200} required /></label>
+              <label>Število mest<input type="number" min={1} step={1} value={obrazecUrejanja.steviloMest} onChange={spremeniUrejanje('steviloMest')} required /></label>
+            </div>
+            <div className="mreza-polj">
+              <button type="button" className="gumb-obroba" onClick={zapriUrejanje}>Prekliči</button>
+              <button className="gumb"><Save size={16} />Shrani</button>
+            </div>
           </form>
         </div>
       )}

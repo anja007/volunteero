@@ -43,3 +43,14 @@ export function oblikujUro(datum) {
 export function lahkoPreklicem(akcija, zdaj = new Date()) {
   return akcija.status === 'OBJAVLJENA' && new Date(akcija.zacetek) > zdaj;
 }
+
+// US-16: akcijo je mogoče urejati pod enakimi pogoji kot preklicati
+export function lahkoUredim(akcija, zdaj = new Date()) {
+  return lahkoPreklicem(akcija, zdaj);
+}
+
+// US-16: telo za PATCH /akcije/:id; <input type="number"> vrne niz,
+// backend pa zahteva število, zato steviloMest pretvorimo z Number()
+export function podatkiUrejanja({ naziv, opis, lokacija, steviloMest }) {
+  return { naziv, opis, lokacija, steviloMest: Number(steviloMest) };
+}
