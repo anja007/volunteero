@@ -19,6 +19,7 @@ Backend in frontend sta ločena npm projekta, ukaze zaganjaj v ustrezni mapi.
 - Lokalna baza: MongoDB na `mongodb://localhost:27017/volunteero` (npr. Docker: `docker start volunteero-mongo`).
 - Prvi skrbnik: v `backend/` `npm run skrbnik` (skrbnik@volunteero.si / skrbnik123).
 - Backend bere `backend/.env` (vzorec: `backend/.env.example`). Frontend bere `VITE_API_URL`, privzeto `http://localhost:5050/api`.
+- MCP strežnik aplikacije (`mcp-server/`, ESM): `npm install`, `npm test`, `npm start`. Navodila: `mcp-server/README.md`.
 
 ## Pravilo pred oddajo spremembe
 
@@ -47,6 +48,8 @@ frontend/           React + Vite (ESM)
   src/pages/        Akcije, Profil, Organizator, Skrbnik, Vpis
   src/components/   Naslovnica, Statistika, Obvestilo (useObvestilo)
   test/             node:test testi
+mcp-server/         MCP strežnik za agenta (kliče REST API backenda)
+  src/              index.js (zagon), api.js (odjemalec), orodja.js, viri.js
 docs/               projektna dokumentacija
 .claude/            nastavitve agenta, hooki, skills
 ```
@@ -105,6 +108,13 @@ docs/               projektna dokumentacija
 - Za prvi zagon (`npx` prenese strežnik) nastavi še `MCP_TIMEOUT=120000`.
 - Enako za backend: `MONGODB_URI` nastavi na Atlas v terminalu pred `npm run dev`.
 - Povezovalnega niza ne zapisuj v nobeno datoteko.
+
+### MCP strežnik aplikacije `volunteero`
+
+- `mcp-server/` – orodja `seznam_akcij`, `moje_akcije` (branje), `ustvari_akcijo`, `preklici_akcijo` (pisanje) in vir `volunteero://podatkovni-model`.
+- Kliče obstoječi API (`VOLUNTEERO_API_URL`) z ločenim računom agenta (organizator); poverilnice samo v okoljskih spremenljivkah `VOLUNTEERO_EPOSTA`, `VOLUNTEERO_GESLO`.
+- Uporabi ga, ko moraš aplikacijo **uporabiti** (pregled ali sprememba akcij), ne za pisanje kode. Orodja za pisanje zahtevajo potrditev uporabnika.
+- Ko dodaš končno točko v backend, po potrebi dodaj orodje v `mcp-server/src/orodja.js` in ga opiši v `mcp-server/README.md`.
 
 ## Skills (`.claude/skills/`)
 

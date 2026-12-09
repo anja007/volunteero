@@ -8,7 +8,9 @@
       "Bash(npm run build)",
       "Bash(git status)",
       "Bash(git diff:*)",
-      "Bash(git log:*)"
+      "Bash(git log:*)",
+      "mcp__volunteero__seznam_akcij",
+      "mcp__volunteero__moje_akcije"
     ],
     "ask": [
       "Bash(git push:*)",
@@ -16,7 +18,9 @@
       "Edit(./.github/workflows/**)",
       "Edit(./backend/models/**)",
       "Edit(./.mcp.json)",
-      "Edit(./.claude/settings.json)"
+      "Edit(./.claude/settings.json)",
+      "mcp__volunteero__ustvari_akcijo",
+      "mcp__volunteero__preklici_akcijo"
     ],
     "deny": [
       "Read(./.env)",
@@ -40,7 +44,10 @@
     ]
   },
   "enableAllProjectMcpServers": false,
-  "enabledMcpjsonServers": ["mongodb"],
+  "enabledMcpjsonServers": [
+    "mongodb",
+    "volunteero"
+  ],
   "hooks": {
     "PostToolUse": [
       {

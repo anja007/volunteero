@@ -2,9 +2,26 @@
   "mcpServers": {
     "mongodb": {
       "command": "cmd",
-      "args": ["/c", "npx", "-y", "mongodb-mcp-server@latest", "--readOnly"],
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "mongodb-mcp-server@latest",
+        "--readOnly"
+      ],
       "env": {
         "MDB_MCP_CONNECTION_STRING": "${MDB_MCP_CONNECTION_STRING:-mongodb://localhost:27017/volunteero}"
+      }
+    },
+    "volunteero": {
+      "command": "node",
+      "args": [
+        "mcp-server/src/index.js"
+      ],
+      "env": {
+        "VOLUNTEERO_API_URL": "${VOLUNTEERO_API_URL:-http://localhost:5050/api}",
+        "VOLUNTEERO_EPOSTA": "${VOLUNTEERO_EPOSTA:-}",
+        "VOLUNTEERO_GESLO": "${VOLUNTEERO_GESLO:-}"
       }
     }
   }
